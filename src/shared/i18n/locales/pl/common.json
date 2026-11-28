@@ -31,6 +31,10 @@
 			"mySchedule": "Mój grafik"
 		}
 	},
+	"sidebar": {
+		"expand": "Rozwiń menu",
+		"collapse": "Zwiń menu"
+	},
 	"month": {
 		"previous": "Poprzedni miesiąc",
 		"next": "Następny miesiąc"

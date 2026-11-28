@@ -10,4 +10,7 @@ export const config = {
 		auth: 5 * 60_000,
 		default: 30_000,
 	},
+	storageKeys: {
+		sidebar: 'shiftflow.sidebar',
+	},
 } as const;

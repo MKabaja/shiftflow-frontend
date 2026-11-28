@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { NavLink } from '@/app/layouts/navigation/navLinks.ts';
 import { Avatar } from '@/shared/components/Avatar/Avatar.tsx';
 import { Separator } from '@/shared/components/Separator/Separator.tsx';
+import { useSidebarStore } from './Sidebar.store.ts';
 import {
 	footerStyles,
 	itemStyles,
@@ -32,13 +33,17 @@ function Sidebar({
 }: SidebarProps) {
 	const { t } = useTranslation();
 	const matchRoute = useMatchRoute();
+	const isOpen = useSidebarStore((state) => state.isOpen);
 
 	const activeLink = [...links, settingsLink].find(({ to }) =>
 		matchRoute({ to }),
 	);
 
 	return (
-		<div className={spacerStyles}>
+		<div
+			data-open={isOpen}
+			className={spacerStyles}
+		>
 			<div className={panelStyles}>
 				<SidebarHeader landingPath={landingPath} />
 
