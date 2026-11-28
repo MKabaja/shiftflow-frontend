@@ -35,6 +35,10 @@
 	/* Akcent dodatkowy */
 	--color-accent-light: #eac162;
 
+	/* Marka — szary z logo */
+	--color-brand-grey: #5e5e5e;
+	--color-brand-grey-dark: #474747;
+
 	/* Cienie neumorphism */
 	--shadow-nm-subtle:
 		2px 2px 6px rgba(0, 0, 0, 0.45), -1px -1px 4px rgba(255, 255, 255, 0.03);
@@ -83,6 +87,7 @@
 	/* Fonty */
 	--font-display: "Space Grotesk", sans-serif;
 	--font-body: "Inter", sans-serif;
+	--font-brand: "Fira Sans", sans-serif;
 
 	/* Border radius */
 	--radius-sm: 6px;

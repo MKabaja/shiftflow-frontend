@@ -44,10 +44,7 @@ export function SidebarHeader({ landingPath }: SidebarHeaderProps) {
 				to={landingPath}
 				className={logoLinkStyles}
 			>
-				<Logo
-					variant="icon"
-					size="md"
-				/>
+				<Logo size="md" />
 			</Link>
 
 			<button
