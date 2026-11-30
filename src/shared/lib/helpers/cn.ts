@@ -15,6 +15,8 @@ const themeColors = [
 	'bg-card',
 	'bg-card-auth',
 	'bg-elevated',
+	'brand-grey',
+	'brand-grey-dark',
 	'text-primary',
 	'text-secondary',
 	'text-muted',

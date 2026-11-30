@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { config } from '@/shared/lib/config/config.ts';
 import enAuth from './locales/en/auth.json';
 import enAvailability from './locales/en/availability.json';
 import enCommon from './locales/en/common.json';
@@ -44,8 +45,6 @@ const resources = {
 	},
 } as const;
 
-const LOCALE_KEY = 'shiftflow.locale';
-
 type SupportedLocale = keyof typeof resources;
 const supportedLocales = Object.keys(resources) as SupportedLocale[];
 
@@ -61,7 +60,7 @@ function getInitialLocale(): SupportedLocale {
 
 function getStoredLocale(): string | null {
 	try {
-		return localStorage.getItem(LOCALE_KEY);
+		return localStorage.getItem(config.storageKeys.locale);
 	} catch (error) {
 		console.error('getStoredLocale()', error);
 		return null;
@@ -70,7 +69,7 @@ function getStoredLocale(): string | null {
 
 function setLocale(locale: SupportedLocale): void {
 	try {
-		localStorage.setItem(LOCALE_KEY, locale);
+		localStorage.setItem(config.storageKeys.locale, locale);
 	} catch (error) {
 		console.error(error);
 	}

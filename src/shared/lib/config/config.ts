@@ -10,4 +10,12 @@ export const config = {
 		auth: 5 * 60_000,
 		default: 30_000,
 	},
+	storageKeys: {
+		sidebar: 'shiftflow.sidebar',
+		locale: 'shiftflow.locale',
+	},
+	sidebarShortcut: {
+		code: 'KeyB',
+		ariaKeyShortcuts: 'Control+B Meta+B',
+	},
 } as const;

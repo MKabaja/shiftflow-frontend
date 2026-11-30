@@ -31,6 +31,10 @@
 			"mySchedule": "My schedule"
 		}
 	},
+	"sidebar": {
+		"expand": "Expand menu",
+		"collapse": "Collapse menu"
+	},
 	"month": {
 		"previous": "Previous month",
 		"next": "Next month"

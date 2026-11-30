@@ -1,12 +1,24 @@
 import { focusStyles } from '@/shared/lib/styles/focusStyles.ts';
 
 const spacerStyles: string =
-	"group/sidebar relative w-sidebar-collapsed shrink-0 after:absolute after:inset-y-0 after:left-full after:w-4 after:content-['']";
+	'group/sidebar w-sidebar-collapsed shrink-0 transition-[width] duration-[250ms] ease-out data-[open=true]:w-sidebar motion-reduce:transition-none';
 
 const panelStyles: string =
-	'bg-bg-nav border-border z-sidebar fixed inset-y-0 left-0 flex w-sidebar-collapsed flex-col gap-6 overflow-hidden border-r px-2 py-6 transition-[width] delay-200 duration-[250ms] ease-out group-hover/sidebar:w-sidebar group-hover/sidebar:delay-0 group-focus-within/sidebar:w-sidebar group-focus-within/sidebar:delay-0 motion-reduce:transition-none';
+	'bg-bg-nav border-border z-sidebar fixed inset-y-0 left-0 flex w-sidebar-collapsed flex-col gap-6 overflow-hidden border-r px-2 py-6 transition-[width] duration-[250ms] ease-out group-data-[open=true]/sidebar:w-sidebar motion-reduce:transition-none';
+
+const headerStyles: string = 'flex items-center justify-between gap-2';
 
 const logoLinkStyles: string = `flex h-10 shrink-0 items-center rounded-md px-2.5 ${focusStyles}`;
+
+const expandButtonStyles: string = `group/expand relative ${logoLinkStyles}`;
+
+const expandMarkStyles: string =
+	'transition-opacity duration-200 group-hover/expand:opacity-0 group-focus-visible/expand:opacity-0 motion-reduce:transition-none';
+
+const expandIconStyles: string =
+	'text-text-muted absolute inset-0 m-auto opacity-0 transition-opacity duration-200 group-hover/expand:opacity-100 group-focus-visible/expand:opacity-100 motion-reduce:transition-none';
+
+const toggleButtonStyles: string = `text-text-muted flex size-10 shrink-0 items-center justify-center rounded-md transition-colors duration-200 hover:bg-white/4 hover:text-text-primary motion-reduce:transition-none ${focusStyles}`;
 
 const listStyles: string = 'flex flex-col gap-1';
 
@@ -22,7 +34,7 @@ const indicatorStyles: string =
 const iconStyles: string = 'shrink-0';
 
 const labelStyles: string =
-	'whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover/sidebar:opacity-100 group-focus-within/sidebar:opacity-100 motion-reduce:transition-none';
+	'whitespace-nowrap opacity-0 transition-opacity duration-200 group-data-[open=true]/sidebar:opacity-100 motion-reduce:transition-none';
 
 const footerStyles: string = 'mt-auto flex flex-col gap-2';
 
@@ -30,11 +42,12 @@ const userStyles: string = 'flex h-11 items-center gap-3 px-1.5';
 
 const userNameStyles: string = `text-text-muted text-body-sm ${labelStyles}`;
 
-const logoStyles: string =
-	'transition-[width,height] delay-200 duration-[250ms] ease-out group-hover/sidebar:size-7 group-hover/sidebar:delay-0 group-focus-within/sidebar:size-7 group-focus-within/sidebar:delay-0 motion-reduce:transition-none';
-
 export {
+	expandButtonStyles,
+	expandIconStyles,
+	expandMarkStyles,
 	footerStyles,
+	headerStyles,
 	iconStyles,
 	indicatorStyles,
 	itemStyles,
@@ -43,9 +56,9 @@ export {
 	linkStyles,
 	listStyles,
 	logoLinkStyles,
-	logoStyles,
 	panelStyles,
 	spacerStyles,
+	toggleButtonStyles,
 	userNameStyles,
 	userStyles,
 };
