@@ -57,7 +57,10 @@ function AuthenticatedLayout() {
 			)}
 
 			<main
-				className={cn('flex flex-1 flex-col', isDesktop ? 'px-6 py-8' : 'px-4')}
+				className={cn(
+					'@container flex flex-1 flex-col',
+					isDesktop ? 'px-6 py-8' : 'px-4',
+				)}
 			>
 				<Outlet />
 			</main>
