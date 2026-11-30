@@ -1,10 +1,13 @@
 import { Link } from '@tanstack/react-router';
-import { PanelLeftClose } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { NavLink } from '@/app/layouts/navigation/navLinks.ts';
 import { Logo } from '@/shared/components/Logo/Logo.tsx';
 import { useSidebarStore } from './Sidebar.store.ts';
 import {
+	expandButtonStyles,
+	expandIconStyles,
+	expandMarkStyles,
 	headerStyles,
 	logoLinkStyles,
 	toggleButtonStyles,
@@ -27,11 +30,18 @@ export function SidebarHeader({ landingPath }: SidebarHeaderProps) {
 					aria-label={t('sidebar.expand')}
 					aria-expanded={false}
 					onClick={toggle}
-					className={logoLinkStyles}
+					className={expandButtonStyles}
 				>
 					<Logo
 						variant="icon"
 						size="md"
+						className={expandMarkStyles}
+					/>
+
+					<PanelLeftOpen
+						size={20}
+						aria-hidden={true}
+						className={expandIconStyles}
 					/>
 				</button>
 			</div>

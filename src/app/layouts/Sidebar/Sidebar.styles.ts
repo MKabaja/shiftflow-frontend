@@ -10,6 +10,14 @@ const headerStyles: string = 'flex items-center justify-between gap-2';
 
 const logoLinkStyles: string = `flex h-10 shrink-0 items-center rounded-md px-2.5 ${focusStyles}`;
 
+const expandButtonStyles: string = `group/expand relative ${logoLinkStyles}`;
+
+const expandMarkStyles: string =
+	'transition-opacity duration-200 group-hover/expand:opacity-0 group-focus-visible/expand:opacity-0 motion-reduce:transition-none';
+
+const expandIconStyles: string =
+	'text-text-muted absolute inset-0 m-auto opacity-0 transition-opacity duration-200 group-hover/expand:opacity-100 group-focus-visible/expand:opacity-100 motion-reduce:transition-none';
+
 const toggleButtonStyles: string = `text-text-muted flex size-10 shrink-0 items-center justify-center rounded-md transition-colors duration-200 hover:bg-white/4 hover:text-text-primary motion-reduce:transition-none ${focusStyles}`;
 
 const listStyles: string = 'flex flex-col gap-1';
@@ -35,6 +43,9 @@ const userStyles: string = 'flex h-11 items-center gap-3 px-1.5';
 const userNameStyles: string = `text-text-muted text-body-sm ${labelStyles}`;
 
 export {
+	expandButtonStyles,
+	expandIconStyles,
+	expandMarkStyles,
 	footerStyles,
 	headerStyles,
 	iconStyles,
