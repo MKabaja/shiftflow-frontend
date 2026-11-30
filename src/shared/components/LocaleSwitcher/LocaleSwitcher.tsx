@@ -20,11 +20,8 @@ export function LocaleSwitcher() {
 	const currentLanguage = i18n.resolvedLanguage;
 
 	return (
-		<div
-			aria-label={t('locale.groupLabel')}
-			role="group"
-			className={containerStyles}
-		>
+		<fieldset className={containerStyles}>
+			<legend className="sr-only">{t('locale.groupLabel')}</legend>
 			{supportedLocales.map((locale) => {
 				const isActive = currentLanguage === locale;
 
@@ -41,6 +38,6 @@ export function LocaleSwitcher() {
 					</Button>
 				);
 			})}
-		</div>
+		</fieldset>
 	);
 }

@@ -155,11 +155,7 @@
 			"linter": { "rules": { "suspicious": { "noArrayIndexKey": "off" } } }
 		},
 		{
-			"includes": [
-				"src/shared/components/ColorPicker/ColorPicker.tsx",
-				"src/shared/components/LocaleSwitcher/LocaleSwitcher.tsx",
-				"src/shared/components/Separator/Separator.tsx"
-			],
+			"includes": ["src/shared/components/ColorPicker/ColorPicker.tsx"],
 			"linter": { "rules": { "a11y": { "useSemanticElements": "off" } } }
 		},
 		{

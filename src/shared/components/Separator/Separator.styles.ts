@@ -7,6 +7,6 @@ const orientationStyles: OrientationStyle = {
 	vertical: 'h-full w-px',
 };
 
-const baseStyles: string = 'bg-border shrink-0';
+const baseStyles: string = 'bg-border shrink-0 border-0';
 
 export { baseStyles, orientationStyles };

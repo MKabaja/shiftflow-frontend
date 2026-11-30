@@ -10,8 +10,7 @@ type SeparatorProps = {
 
 function Separator({ orientation = 'horizontal', className }: SeparatorProps) {
 	return (
-		<div
-			role="separator"
+		<hr
 			aria-orientation={orientation}
 			className={cn(baseStyles, orientationStyles[orientation], className)}
 		/>
