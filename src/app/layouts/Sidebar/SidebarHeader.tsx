@@ -3,6 +3,7 @@ import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { NavLink } from '@/app/layouts/navigation/navLinks.ts';
 import { Logo } from '@/shared/components/Logo/Logo.tsx';
+import { config } from '@/shared/lib/config/config.ts';
 import { useSidebarStore } from './Sidebar.store.ts';
 import {
 	expandButtonStyles,
@@ -15,9 +16,10 @@ import {
 
 type SidebarHeaderProps = {
 	landingPath: NavLink['to'];
+	panelId: string;
 };
 
-export function SidebarHeader({ landingPath }: SidebarHeaderProps) {
+export function SidebarHeader({ landingPath, panelId }: SidebarHeaderProps) {
 	const { t } = useTranslation();
 	const isOpen = useSidebarStore((state) => state.isOpen);
 	const toggle = useSidebarStore((state) => state.toggle);
@@ -29,6 +31,8 @@ export function SidebarHeader({ landingPath }: SidebarHeaderProps) {
 					type="button"
 					aria-label={t('sidebar.expand')}
 					aria-expanded={false}
+					aria-controls={panelId}
+					aria-keyshortcuts={config.sidebarShortcut.ariaKeyShortcuts}
 					onClick={toggle}
 					className={expandButtonStyles}
 				>
@@ -61,6 +65,8 @@ export function SidebarHeader({ landingPath }: SidebarHeaderProps) {
 				type="button"
 				aria-label={t('sidebar.collapse')}
 				aria-expanded={true}
+				aria-controls={panelId}
+				aria-keyshortcuts={config.sidebarShortcut.ariaKeyShortcuts}
 				onClick={toggle}
 				className={toggleButtonStyles}
 			>

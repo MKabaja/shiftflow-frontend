@@ -13,4 +13,8 @@ export const config = {
 	storageKeys: {
 		sidebar: 'shiftflow.sidebar',
 	},
+	sidebarShortcut: {
+		code: 'KeyB',
+		ariaKeyShortcuts: 'Control+B Meta+B',
+	},
 } as const;

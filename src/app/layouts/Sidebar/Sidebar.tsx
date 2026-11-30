@@ -1,4 +1,5 @@
 import { useMatchRoute } from '@tanstack/react-router';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NavLink } from '@/app/layouts/navigation/navLinks.ts';
 import { Avatar } from '@/shared/components/Avatar/Avatar.tsx';
@@ -15,6 +16,7 @@ import {
 } from './Sidebar.styles.ts';
 import { SidebarHeader } from './SidebarHeader.tsx';
 import { SidebarNavLink } from './SidebarNavLink.tsx';
+import { useSidebarShortcut } from './useSidebarShortcut.ts';
 
 type SidebarProps = {
 	links: readonly NavLink[];
@@ -34,6 +36,8 @@ function Sidebar({
 	const { t } = useTranslation();
 	const matchRoute = useMatchRoute();
 	const isOpen = useSidebarStore((state) => state.isOpen);
+	const panelId = useId();
+	useSidebarShortcut();
 
 	const activeLink = [...links, settingsLink].find(({ to }) =>
 		matchRoute({ to }),
@@ -44,8 +48,14 @@ function Sidebar({
 			data-open={isOpen}
 			className={spacerStyles}
 		>
-			<div className={panelStyles}>
-				<SidebarHeader landingPath={landingPath} />
+			<div
+				id={panelId}
+				className={panelStyles}
+			>
+				<SidebarHeader
+					landingPath={landingPath}
+					panelId={panelId}
+				/>
 
 				<nav aria-label={t('nav.label')}>
 					<ul className={listStyles}>
