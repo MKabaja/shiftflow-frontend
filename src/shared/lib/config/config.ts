@@ -12,6 +12,7 @@ export const config = {
 	},
 	storageKeys: {
 		sidebar: 'shiftflow.sidebar',
+		locale: 'shiftflow.locale',
 	},
 	sidebarShortcut: {
 		code: 'KeyB',
