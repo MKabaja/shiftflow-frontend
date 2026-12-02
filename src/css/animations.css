@@ -6,3 +6,9 @@
 		background-position: 200% 0;
 	}
 }
+
+@keyframes dot-drift {
+	to {
+		translate: var(--dot-cell) var(--dot-cell);
+	}
+}

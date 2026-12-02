@@ -98,6 +98,7 @@
 	--radius-3xl: 32px;
 
 	--animate-shimmer: shimmer 1500ms infinite;
+	--animate-dot-drift: dot-drift 9s linear infinite;
 
 	/* Typografia — type scale */
 	--text-display-hero: clamp(2.75rem, 6vw, 5rem);

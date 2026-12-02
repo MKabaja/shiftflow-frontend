@@ -1,7 +1,9 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { AuthBackground } from '@/features/auth/components/AuthBackground/AuthBackground.tsx';
 import { getCurrentUser } from '@/features/auth/lib/getCurrentUser.ts';
 import { landingPathFor } from '@/features/auth/lib/landingPathFor.ts';
+import { trackPointer } from '@/features/auth/lib/trackPointer.ts';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher/LocaleSwitcher.tsx';
 import { Logo } from '@/shared/components/Logo/Logo.tsx';
 
@@ -18,7 +20,12 @@ function PublicLayout() {
 	const year = new Date().getFullYear();
 
 	return (
-		<div className="auth-bg flex min-h-screen flex-col">
+		<div
+			ref={trackPointer}
+			className="relative isolate flex min-h-screen flex-col bg-bg-deep"
+		>
+			<AuthBackground />
+
 			<header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-8 pb-6">
 				<Logo size="lg" />
 				<LocaleSwitcher />
