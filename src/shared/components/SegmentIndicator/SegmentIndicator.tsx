@@ -1,17 +1,23 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { indicatorStyles } from './SegmentIndicator.styles.ts';
+import { baseStyles, variantStyles } from './SegmentIndicator.styles.ts';
+
+type IndicatorVariant = 'raised' | 'accent';
 
 type SegmentIndicatorProps = {
 	layoutId: string;
+	variant?: IndicatorVariant;
 };
 
 /**
- * Raised caret that slides between the items of a segmented control.
+ * Caret that slides between the items of a segmented control.
  *
  * Render it only inside the active item styled with `segmentItemStyles`;
  * `layoutId` must be unique per control instance.
  */
-export function SegmentIndicator({ layoutId }: SegmentIndicatorProps) {
+function SegmentIndicator({
+	layoutId,
+	variant = 'raised',
+}: SegmentIndicatorProps) {
 	const shouldReduceMotion = useReducedMotion();
 
 	return (
@@ -23,7 +29,10 @@ export function SegmentIndicator({ layoutId }: SegmentIndicatorProps) {
 					? { duration: 0 }
 					: { type: 'spring', stiffness: 400, damping: 32 }
 			}
-			className={indicatorStyles}
+			className={`${baseStyles} ${variantStyles[variant]}`}
 		/>
 	);
 }
+
+export type { IndicatorVariant };
+export { SegmentIndicator };

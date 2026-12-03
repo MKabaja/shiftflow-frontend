@@ -68,6 +68,9 @@
 	--shadow-nav-top:
 		0 -2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
+	--shadow-glow-accent: 0 10px 32px
+		color-mix(in srgb, var(--color-accent) 35%, transparent);
+
 	/* Focus ring — accent glow for inputs / PIN boxes */
 	--shadow-focus-ring: 0 0 0 3px rgba(201, 163, 71, 0.15);
 
@@ -101,7 +104,7 @@
 	--animate-dot-drift: dot-drift 9s linear infinite;
 
 	/* Typografia — type scale */
-	--text-display-hero: clamp(2.75rem, 6vw, 5rem);
+	--text-display-hero: clamp(3rem, 8vw + 1rem, 5rem);
 	--text-display-hero--line-height: 1;
 	--text-display-hero--font-weight: 600;
 	--text-display-hero--letter-spacing: -0.04em;
