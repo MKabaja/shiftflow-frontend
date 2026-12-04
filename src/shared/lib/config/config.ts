@@ -14,6 +14,16 @@ export const config = {
 		sidebar: 'shiftflow.sidebar',
 		locale: 'shiftflow.locale',
 	},
+	landingEntrance: {
+		durationSeconds: 0.4,
+		stepSeconds: 0.07,
+		offsetYPixels: 12,
+	},
+	ctaMagnet: {
+		pullRatio: 0.08,
+		maxOffsetPixels: 2,
+		spring: { stiffness: 200, damping: 15 },
+	},
 	sidebarShortcut: {
 		code: 'KeyB',
 		ariaKeyShortcuts: 'Control+B Meta+B',

@@ -7,6 +7,14 @@
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none;
+	}
+}
+
 @keyframes dot-drift {
 	to {
 		translate: var(--dot-cell) var(--dot-cell);
