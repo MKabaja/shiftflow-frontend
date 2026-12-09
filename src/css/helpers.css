@@ -90,7 +90,8 @@
 
 @utility spotlight-mask {
 	mask-image: radial-gradient(
-		var(--spot-radius) circle at var(--mx, 72%) var(--my, 46%),
+		var(--spot-radius) circle at var(--mx, var(--spot-x))
+			var(--my, var(--spot-y)),
 		black 0%,
 		transparent 70%
 	);
