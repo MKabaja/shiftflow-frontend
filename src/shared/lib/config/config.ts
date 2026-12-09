@@ -27,8 +27,6 @@ export const config = {
 	heroRingTilt: {
 		maxDegrees: 12,
 		reachPixels: 30,
-		restXDegrees: 8,
-		restYDegrees: -10,
 	},
 	sidebarShortcut: {
 		code: 'KeyB',

@@ -5,14 +5,12 @@ type Tilt = {
 	yDegrees: number;
 };
 
-const { maxDegrees, reachPixels, restXDegrees, restYDegrees } =
-	config.heroRingTilt;
-const restTilt: Tilt = { xDegrees: restXDegrees, yDegrees: restYDegrees };
+const { maxDegrees, reachPixels } = config.heroRingTilt;
+const restTilt: Tilt = { xDegrees: 0, yDegrees: 0 };
 
 /**
  * Ref callback that turns the element towards a mouse hovering over it or close to its edges through the
- * `--rx` / `--ry` CSS variables (in deg); farther away, outside the window or with reduced motion it keeps
- * the resting tilt.
+ * `--rx` / `--ry` CSS variables (in deg); farther away, outside the window or with reduced motion it stays flat.
  */
 export function trackTilt(node: HTMLElement | null) {
 	if (!node) return;
