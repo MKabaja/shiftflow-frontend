@@ -43,7 +43,7 @@ function RoleSelector({ value, onChange }: RoleSelectorProps) {
 							key={role}
 							className={cn(
 								segmentItemStyles,
-								'min-h-16 cursor-pointer justify-start gap-3 rounded-xl px-3 py-2.5 has-focus-visible:ring-2 has-focus-visible:ring-focus has-focus-visible:ring-offset-3 has-focus-visible:ring-offset-bg-primary',
+								'min-h-16 cursor-pointer justify-start gap-3 rounded-xl px-3 py-2.5 has-focus-visible:ring-2 has-focus-visible:ring-focus has-focus-visible:ring-offset-3 has-focus-visible:ring-offset-bg-primary has-focus-visible:outline-hidden',
 							)}
 						>
 							<input
