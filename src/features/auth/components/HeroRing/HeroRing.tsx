@@ -23,14 +23,17 @@ type BadgeStyle = CSSProperties & Record<'--position-color', string>;
 type LiftVariable = '--lift-x' | '--lift-y';
 type LiftStyle = CSSProperties & Record<LiftVariable, string>;
 
-type HubContent = {
+type RingContent = {
 	statusKey: ParseKeys<'auth'>;
 	captionKey: ParseKeys<'auth'>;
 	isPublished: boolean;
 	highlightedCode: string | null;
+	badgeTurnSteps: number;
 };
 
-type HubContentByRole = Record<SignInRole, HubContent>;
+type BadgeTurnStyle = CSSProperties & Record<'--badge-turn', string>;
+
+type RingContentByRole = Record<SignInRole, RingContent>;
 
 type HeroRingProps = {
 	role: SignInRole;
@@ -56,24 +59,29 @@ const positionBadges: readonly PositionBadge[] = [
 	{ code: 'TGT', color: '#87F875' },
 ];
 
-const hubContentByRole: HubContentByRole = {
+const ringContentByRole: RingContentByRole = {
 	manager: {
 		statusKey: 'landing.ring.draft',
 		captionKey: 'landing.ring.rulesChecked',
 		isPublished: false,
 		highlightedCode: null,
+		badgeTurnSteps: 0,
 	},
 	employee: {
 		statusKey: 'landing.ring.published',
 		captionKey: 'landing.ring.yourSchedule',
 		isPublished: true,
 		highlightedCode: 'B',
+		badgeTurnSteps: 2,
 	},
 };
 
 export function HeroRing({ role }: HeroRingProps) {
 	const { t, i18n } = useTranslation('auth');
-	const hubContent = hubContentByRole[role];
+	const ringContent = ringContentByRole[role];
+	const badgeTurnStyle: BadgeTurnStyle = {
+		'--badge-turn': `${(ringContent.badgeTurnSteps * 360) / positionBadges.length}deg`,
+	};
 	const handGradientId = useId();
 	const today = new Date();
 	const locale = getDateFnsLocale(i18n.resolvedLanguage ?? '');
@@ -205,7 +213,10 @@ export function HeroRing({ role }: HeroRingProps) {
 					/>
 				</svg>
 
-				<div className="pointer-events-none absolute inset-0 translate-z-[58px]">
+				<div
+					style={badgeTurnStyle}
+					className="pointer-events-none absolute inset-0 translate-z-[58px] rotate-(--badge-turn) transition-[rotate] duration-700 ease-in-out motion-reduce:transition-none"
+				>
 					{positionBadges.map((badge, index) => {
 						const badgePoint = pointOnCircle(
 							badgeRadius,
@@ -222,8 +233,8 @@ export function HeroRing({ role }: HeroRingProps) {
 								key={badge.code}
 								style={badgeStyle}
 								className={cn(
-									'absolute grid size-[10cqi] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28%] border-[1.5px] border-(--position-color) bg-bg-card font-display text-[2.6cqi] font-semibold text-(--position-color) shadow-nm-raised-sm transition-opacity duration-500',
-									isDimmed(badge, hubContent) && 'opacity-25',
+									'absolute grid size-[10cqi] -translate-x-1/2 -translate-y-1/2 -rotate-(--badge-turn) place-items-center rounded-[28%] border-[1.5px] border-(--position-color) bg-bg-card font-display text-[2.6cqi] font-semibold text-(--position-color) shadow-nm-raised-sm transition-[rotate,opacity] duration-700 ease-in-out motion-reduce:transition-none',
+									isDimmed(badge, ringContent) && 'opacity-25',
 								)}
 							>
 								{badge.code}
@@ -242,15 +253,15 @@ export function HeroRing({ role }: HeroRingProps) {
 					<span
 						className={cn(
 							'rounded-full border px-[2cqi] py-[0.6cqi] text-[max(10px,2.4cqi)] font-medium transition-colors duration-500',
-							hubContent.isPublished
+							ringContent.isPublished
 								? 'border-accent/40 text-accent-light'
 								: 'border-border text-text-secondary',
 						)}
 					>
-						{t(hubContent.statusKey)}
+						{t(ringContent.statusKey)}
 					</span>
 					<span className="text-[max(10px,2.4cqi)] text-text-muted">
-						{t(hubContent.captionKey)}
+						{t(ringContent.captionKey)}
 					</span>
 				</div>
 			</div>
@@ -269,10 +280,10 @@ function dayStrokeClass(ringDay: RingDay) {
 	);
 }
 
-function isDimmed(badge: PositionBadge, hubContent: HubContent) {
+function isDimmed(badge: PositionBadge, ringContent: RingContent) {
 	return (
-		hubContent.highlightedCode !== null &&
-		badge.code !== hubContent.highlightedCode
+		ringContent.highlightedCode !== null &&
+		badge.code !== ringContent.highlightedCode
 	);
 }
 
