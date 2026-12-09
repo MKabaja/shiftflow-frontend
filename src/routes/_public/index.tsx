@@ -5,6 +5,7 @@ import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CtaLink } from '@/features/auth/components/CtaLink/CtaLink.tsx';
+import { HeroRing } from '@/features/auth/components/HeroRing/HeroRing.tsx';
 import {
 	RoleSelector,
 	type SignInRole,
@@ -62,6 +63,7 @@ const introItemCount = 3;
 
 function LandingPage() {
 	const { i18n } = useTranslation();
+	const shouldReduceMotion = useReducedMotion();
 	const [role, setRole] = useState<SignInRole>('manager');
 
 	return (
@@ -71,6 +73,15 @@ function LandingPage() {
 				role={role}
 				onRoleChange={setRole}
 			/>
+			<motion.div
+				variants={entranceVariants}
+				custom={introItemCount}
+				initial={shouldReduceMotion ? false : 'hidden'}
+				animate="visible"
+				className="hidden w-full max-w-md justify-self-center lg:block"
+			>
+				<HeroRing />
+			</motion.div>
 		</div>
 	);
 }
