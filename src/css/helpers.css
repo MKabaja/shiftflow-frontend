@@ -88,11 +88,31 @@
 	background-size: var(--dot-cell) var(--dot-cell);
 }
 
+@property --spot-cx {
+	syntax: "<length-percentage>";
+	inherits: false;
+	initial-value: 50%;
+}
+
+@property --spot-cy {
+	syntax: "<length-percentage>";
+	inherits: false;
+	initial-value: 50%;
+}
+
 @utility spotlight-mask {
+	--spot-cx: var(--mx, var(--spot-x));
+	--spot-cy: var(--my, var(--spot-y));
 	mask-image: radial-gradient(
-		var(--spot-radius) circle at var(--mx, var(--spot-x))
-			var(--my, var(--spot-y)),
+		var(--spot-radius) circle at var(--spot-cx) var(--spot-cy),
 		black 0%,
 		transparent 70%
 	);
+	transition:
+		--spot-cx 500ms ease-out,
+		--spot-cy 500ms ease-out;
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+	}
 }
