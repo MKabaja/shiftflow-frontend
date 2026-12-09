@@ -20,6 +20,9 @@ type PositionBadge = {
 
 type BadgeStyle = CSSProperties & Record<'--position-color', string>;
 
+type LiftVariable = '--lift-x' | '--lift-y';
+type LiftStyle = CSSProperties & Record<LiftVariable, string>;
+
 type HubContent = {
 	statusKey: ParseKeys<'auth'>;
 	captionKey: ParseKeys<'auth'>;
@@ -41,6 +44,7 @@ const dayLabelRadius = 140;
 const badgeRadius = 102;
 const handTipRadius = 160;
 const dayGapDegrees = 1.6;
+const dayLiftDistance = 5;
 
 const positionBadges: readonly PositionBadge[] = [
 	{ code: 'B', color: '#FFF200' },
@@ -115,19 +119,28 @@ export function HeroRing({ role }: HeroRingProps) {
 						strokeWidth={30}
 						className="stroke-bg-inset"
 					/>
-					{days.map((ringDay) => (
-						<path
-							key={ringDay.day}
-							d={arcPath({
-								radius: daysRadius,
-								startDegrees: ringDay.startDegrees + dayGapDegrees / 2,
-								endDegrees: ringDay.endDegrees - dayGapDegrees / 2,
-							})}
-							fill="none"
-							strokeWidth={14}
-							className={dayStrokeClass(ringDay)}
-						/>
-					))}
+					{days.map((ringDay) => {
+						const lift = pointOnCircle(dayLiftDistance, middleDegrees(ringDay));
+						const liftStyle: LiftStyle = {
+							'--lift-x': `${lift.x}px`,
+							'--lift-y': `${lift.y}px`,
+						};
+
+						return (
+							<path
+								key={ringDay.day}
+								d={arcPath({
+									radius: daysRadius,
+									startDegrees: ringDay.startDegrees + dayGapDegrees / 2,
+									endDegrees: ringDay.endDegrees - dayGapDegrees / 2,
+								})}
+								fill="none"
+								strokeWidth={14}
+								style={liftStyle}
+								className={dayStrokeClass(ringDay)}
+							/>
+						);
+					})}
 					{days
 						.filter((ringDay) => ringDay.isLabeled)
 						.map((ringDay) => {
@@ -154,7 +167,7 @@ export function HeroRing({ role }: HeroRingProps) {
 				<svg
 					aria-hidden={true}
 					viewBox={viewBox}
-					className="absolute inset-0 size-full translate-z-[40px] overflow-visible"
+					className="pointer-events-none absolute inset-0 size-full translate-z-[40px] overflow-visible"
 				>
 					<defs>
 						<linearGradient
@@ -192,7 +205,7 @@ export function HeroRing({ role }: HeroRingProps) {
 					/>
 				</svg>
 
-				<div className="absolute inset-0 translate-z-[58px]">
+				<div className="pointer-events-none absolute inset-0 translate-z-[58px]">
 					{positionBadges.map((badge, index) => {
 						const badgePoint = pointOnCircle(
 							badgeRadius,
@@ -247,8 +260,12 @@ export function HeroRing({ role }: HeroRingProps) {
 
 function dayStrokeClass(ringDay: RingDay) {
 	return cn(
-		ringDay.isWeekend ? 'stroke-bg-elevated' : 'stroke-text-disabled',
-		ringDay.isToday && 'stroke-accent drop-shadow-glow-accent',
+		'transition-[translate,stroke,filter] duration-200 ease-out hover:drop-shadow-lg motion-safe:hover:translate-x-(--lift-x) motion-safe:hover:translate-y-(--lift-y)',
+		ringDay.isWeekend
+			? 'stroke-bg-elevated hover:stroke-text-disabled'
+			: 'stroke-text-disabled hover:stroke-text-muted',
+		ringDay.isToday &&
+			'stroke-accent drop-shadow-glow-accent hover:stroke-accent',
 	);
 }
 
