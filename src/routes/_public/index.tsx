@@ -80,7 +80,7 @@ function LandingPage() {
 				animate="visible"
 				className="hidden w-full max-w-md justify-self-center lg:block"
 			>
-				<HeroRing />
+				<HeroRing role={role} />
 			</motion.div>
 		</div>
 	);

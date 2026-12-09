@@ -1,6 +1,8 @@
 import { format } from 'date-fns';
+import type { ParseKeys } from 'i18next';
 import { type CSSProperties, useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { SignInRole } from '@/features/auth/components/RoleSelector/RoleSelector.tsx';
 import { arcPath } from '@/features/auth/lib/arcPath.ts';
 import {
 	buildRingDays,
@@ -17,6 +19,19 @@ type PositionBadge = {
 };
 
 type BadgeStyle = CSSProperties & Record<'--position-color', string>;
+
+type HubContent = {
+	statusKey: ParseKeys<'auth'>;
+	captionKey: ParseKeys<'auth'>;
+	isPublished: boolean;
+	highlightedCode: string | null;
+};
+
+type HubContentByRole = Record<SignInRole, HubContent>;
+
+type HeroRingProps = {
+	role: SignInRole;
+};
 
 const viewBox = '-200 -200 400 400';
 const viewBoxSize = 400;
@@ -37,8 +52,24 @@ const positionBadges: readonly PositionBadge[] = [
 	{ code: 'TGT', color: '#87F875' },
 ];
 
-export function HeroRing() {
+const hubContentByRole: HubContentByRole = {
+	manager: {
+		statusKey: 'landing.ring.draft',
+		captionKey: 'landing.ring.rulesChecked',
+		isPublished: false,
+		highlightedCode: null,
+	},
+	employee: {
+		statusKey: 'landing.ring.published',
+		captionKey: 'landing.ring.yourSchedule',
+		isPublished: true,
+		highlightedCode: 'B',
+	},
+};
+
+export function HeroRing({ role }: HeroRingProps) {
 	const { t, i18n } = useTranslation('auth');
+	const hubContent = hubContentByRole[role];
 	const handGradientId = useId();
 	const today = new Date();
 	const locale = getDateFnsLocale(i18n.resolvedLanguage ?? '');
@@ -177,7 +208,10 @@ export function HeroRing() {
 							<span
 								key={badge.code}
 								style={badgeStyle}
-								className="absolute grid size-[10cqi] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28%] border-[1.5px] border-(--position-color) bg-bg-card font-display text-[2.6cqi] font-semibold text-(--position-color) shadow-nm-raised-sm"
+								className={cn(
+									'absolute grid size-[10cqi] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28%] border-[1.5px] border-(--position-color) bg-bg-card font-display text-[2.6cqi] font-semibold text-(--position-color) shadow-nm-raised-sm transition-opacity duration-500',
+									isDimmed(badge, hubContent) && 'opacity-25',
+								)}
 							>
 								{badge.code}
 							</span>
@@ -192,8 +226,18 @@ export function HeroRing() {
 					<span className="font-display text-[6.5cqi] leading-none font-semibold tracking-tight text-accent capitalize">
 						{format(today, 'LLLL', { locale })}
 					</span>
-					<span className="rounded-full border border-accent/40 px-[2cqi] py-[0.6cqi] text-[max(10px,2.4cqi)] font-medium text-accent-light">
-						{t('landing.ring.published')}
+					<span
+						className={cn(
+							'rounded-full border px-[2cqi] py-[0.6cqi] text-[max(10px,2.4cqi)] font-medium transition-colors duration-500',
+							hubContent.isPublished
+								? 'border-accent/40 text-accent-light'
+								: 'border-border text-text-secondary',
+						)}
+					>
+						{t(hubContent.statusKey)}
+					</span>
+					<span className="text-[max(10px,2.4cqi)] text-text-muted">
+						{t(hubContent.captionKey)}
 					</span>
 				</div>
 			</div>
@@ -205,6 +249,13 @@ function dayStrokeClass(ringDay: RingDay) {
 	return cn(
 		ringDay.isWeekend ? 'stroke-bg-elevated' : 'stroke-text-disabled',
 		ringDay.isToday && 'stroke-accent drop-shadow-glow-accent',
+	);
+}
+
+function isDimmed(badge: PositionBadge, hubContent: HubContent) {
+	return (
+		hubContent.highlightedCode !== null &&
+		badge.code !== hubContent.highlightedCode
 	);
 }
 
