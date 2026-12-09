@@ -5,18 +5,20 @@ type Tilt = {
 	yDegrees: number;
 };
 
-const { maxDegrees, restXDegrees, restYDegrees } = config.heroRingTilt;
+const { maxDegrees, reachPixels, restXDegrees, restYDegrees } =
+	config.heroRingTilt;
 const restTilt: Tilt = { xDegrees: restXDegrees, yDegrees: restYDegrees };
 
 /**
- * Ref callback that turns the element towards the mouse anywhere on the page through the `--rx` / `--ry` CSS
- * variables (in deg); with reduced motion, touch or pen input it keeps the resting tilt.
+ * Ref callback that turns the element towards a mouse hovering over it or close to its edges through the
+ * `--rx` / `--ry` CSS variables (in deg); farther away, outside the window or with reduced motion it keeps
+ * the resting tilt.
  */
 export function trackTilt(node: HTMLElement | null) {
 	if (!node) return;
 
 	const element = node;
-	const root = element.ownerDocument.documentElement;
+	const ownerDocument = element.ownerDocument;
 	let frameId = 0;
 
 	applyTilt(element, restTilt);
@@ -31,28 +33,37 @@ export function trackTilt(node: HTMLElement | null) {
 		});
 	}
 
-	function handlePointerLeave() {
+	function handlePointerOut(event: PointerEvent) {
+		if (event.relatedTarget !== null) return;
+
 		cancelAnimationFrame(frameId);
 		applyTilt(element, restTilt);
 	}
 
-	root.addEventListener('pointermove', handlePointerMove);
-	root.addEventListener('pointerleave', handlePointerLeave);
+	ownerDocument.addEventListener('pointermove', handlePointerMove);
+	ownerDocument.addEventListener('pointerout', handlePointerOut);
 
 	return () => {
 		cancelAnimationFrame(frameId);
-		root.removeEventListener('pointermove', handlePointerMove);
-		root.removeEventListener('pointerleave', handlePointerLeave);
+		ownerDocument.removeEventListener('pointermove', handlePointerMove);
+		ownerDocument.removeEventListener('pointerout', handlePointerOut);
 	};
 }
 
 function tiltTowards(pointer: PointerEvent, bounds: DOMRect): Tilt {
+	const isWithinReach =
+		pointer.clientX >= bounds.left - reachPixels &&
+		pointer.clientX <= bounds.right + reachPixels &&
+		pointer.clientY >= bounds.top - reachPixels &&
+		pointer.clientY <= bounds.bottom + reachPixels;
+	if (!isWithinReach) return restTilt;
+
 	const offsetX = (pointer.clientX - bounds.left) / bounds.width - 0.5;
 	const offsetY = (pointer.clientY - bounds.top) / bounds.height - 0.5;
 
 	return {
-		xDegrees: -clampUnit(offsetY) * maxDegrees,
-		yDegrees: clampUnit(offsetX) * maxDegrees,
+		xDegrees: -clampUnit(offsetY * 2) * maxDegrees,
+		yDegrees: clampUnit(offsetX * 2) * maxDegrees,
 	};
 }
 
