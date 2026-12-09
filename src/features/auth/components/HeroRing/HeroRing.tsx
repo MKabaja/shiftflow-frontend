@@ -7,6 +7,7 @@ import {
 	type RingDay,
 } from '@/features/auth/lib/buildRingDays.ts';
 import { pointOnCircle } from '@/features/auth/lib/pointOnCircle.ts';
+import { trackTilt } from '@/features/auth/lib/trackTilt.ts';
 import { getDateFnsLocale } from '@/shared/i18n/getDateFnsLocale.ts';
 import { cn } from '@/shared/lib/helpers/cn.ts';
 
@@ -50,10 +51,11 @@ export function HeroRing() {
 
 	return (
 		<div
+			ref={trackTilt}
 			aria-hidden={true}
 			className="@container aspect-square w-full perspective-[1400px]"
 		>
-			<div className="relative size-full transform-3d">
+			<div className="relative size-full [transform:rotateX(var(--rx))_rotateY(var(--ry))] transition-transform duration-500 ease-out transform-3d">
 				<div className="absolute inset-[2%] rounded-full border border-border-subtle bg-bg-card-auth shadow-nm-floating" />
 
 				<svg

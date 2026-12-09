@@ -24,6 +24,11 @@ export const config = {
 		maxOffsetPixels: 2,
 		spring: { stiffness: 200, damping: 15 },
 	},
+	heroRingTilt: {
+		maxDegrees: 12,
+		restXDegrees: 8,
+		restYDegrees: -10,
+	},
 	sidebarShortcut: {
 		code: 'KeyB',
 		ariaKeyShortcuts: 'Control+B Meta+B',
