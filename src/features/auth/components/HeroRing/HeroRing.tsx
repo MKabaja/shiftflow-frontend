@@ -104,7 +104,7 @@ export function HeroRing({ role }: HeroRingProps) {
 						strokeWidth={2.4}
 						strokeLinecap="round"
 						strokeDasharray="0.5 11"
-						className="origin-center animate-[spin_90s_linear_infinite] stroke-accent/40 transform-fill motion-reduce:animate-none"
+						className="origin-center animate-[spin_180s_linear_infinite] stroke-accent/40 transform-fill motion-reduce:animate-none"
 					/>
 				</svg>
 
