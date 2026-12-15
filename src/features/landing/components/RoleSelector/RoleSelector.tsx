@@ -1,6 +1,10 @@
 import { Briefcase, CircleUser, type LucideIcon } from 'lucide-react';
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import {
+	type SignInRole,
+	signInRoles,
+} from '@/features/landing/model/signInRole.ts';
 import { SegmentIndicator } from '@/shared/components/SegmentIndicator/SegmentIndicator.tsx';
 import { cn } from '@/shared/lib/helpers/cn.ts';
 import {
@@ -8,7 +12,6 @@ import {
 	segmentTrackStyles,
 } from '@/shared/lib/styles/segmentedStyles.ts';
 
-type SignInRole = 'manager' | 'employee';
 type IconByRole = Record<SignInRole, LucideIcon>;
 
 type RoleSelectorProps = {
@@ -16,22 +19,20 @@ type RoleSelectorProps = {
 	onChange: (role: SignInRole) => void;
 };
 
-const signInRoles: readonly SignInRole[] = ['manager', 'employee'];
-
 const iconByRole: IconByRole = {
 	manager: Briefcase,
 	employee: CircleUser,
 };
 
-function RoleSelector({ value, onChange }: RoleSelectorProps) {
-	const { t } = useTranslation('auth');
+export function RoleSelector({ value, onChange }: RoleSelectorProps) {
+	const { t } = useTranslation('landing');
 	const groupName = useId();
 	const indicatorId = useId();
 
 	return (
 		<fieldset>
 			<legend className="mb-3 text-overline text-text-muted uppercase">
-				{t('landing.roleLegend')}
+				{t('roleLegend')}
 			</legend>
 			<div className={cn(segmentTrackStyles, 'grid grid-cols-2 rounded-2xl')}>
 				{signInRoles.map((role) => {
@@ -80,10 +81,10 @@ function RoleSelector({ value, onChange }: RoleSelectorProps) {
 										isActive ? 'text-text-primary' : 'text-text-secondary',
 									)}
 								>
-									{t(`landing.${role}.title`)}
+									{t(`${role}.title`)}
 								</span>
 								<span className="text-body-xs text-text-muted">
-									{t(`landing.${role}.hint`)}
+									{t(`${role}.hint`)}
 								</span>
 							</span>
 						</label>
@@ -93,6 +94,3 @@ function RoleSelector({ value, onChange }: RoleSelectorProps) {
 		</fieldset>
 	);
 }
-
-export type { SignInRole };
-export { RoleSelector, signInRoles };

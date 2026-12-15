@@ -4,13 +4,13 @@ import { Check } from 'lucide-react';
 import { motion, useReducedMotion, type Variants } from 'motion/react';
 import { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CtaLink } from '@/features/auth/components/CtaLink/CtaLink.tsx';
-import { HeroRing } from '@/features/auth/components/HeroRing/HeroRing.tsx';
+import { CtaLink } from '@/features/landing/components/CtaLink/CtaLink.tsx';
+import { HeroRing } from '@/features/landing/components/HeroRing/HeroRing.tsx';
+import { RoleSelector } from '@/features/landing/components/RoleSelector/RoleSelector.tsx';
 import {
-	RoleSelector,
 	type SignInRole,
 	signInRoles,
-} from '@/features/auth/components/RoleSelector/RoleSelector.tsx';
+} from '@/features/landing/model/signInRole.ts';
 import { config } from '@/shared/lib/config/config.ts';
 import { cn } from '@/shared/lib/helpers/cn.ts';
 
@@ -20,7 +20,7 @@ export const Route = createFileRoute('/_public/')({
 
 type RoleContent = {
 	to: LinkProps['to'];
-	pointKeys: readonly ParseKeys<'auth'>[];
+	pointKeys: readonly ParseKeys<'landing'>[];
 };
 
 type ContentByRole = Record<SignInRole, RoleContent>;
@@ -29,17 +29,17 @@ const contentByRole: ContentByRole = {
 	manager: {
 		to: '/login',
 		pointKeys: [
-			'landing.manager.points.plan',
-			'landing.manager.points.availability',
-			'landing.manager.points.publish',
+			'manager.points.plan',
+			'manager.points.availability',
+			'manager.points.publish',
 		],
 	},
 	employee: {
 		to: '/login-pin',
 		pointKeys: [
-			'landing.employee.points.shifts',
-			'landing.employee.points.availability',
-			'landing.employee.points.changes',
+			'employee.points.shifts',
+			'employee.points.availability',
+			'employee.points.changes',
 		],
 	},
 };
@@ -92,7 +92,7 @@ type LandingContentProps = {
 };
 
 function LandingContent({ role, onRoleChange }: LandingContentProps) {
-	const { t } = useTranslation('auth');
+	const { t } = useTranslation('landing');
 	const shouldReduceMotion = useReducedMotion();
 	const [hasChangedRole, setHasChangedRole] = useState(false);
 
@@ -116,9 +116,9 @@ function LandingContent({ role, onRoleChange }: LandingContentProps) {
 					custom={0}
 					className="text-display-hero"
 				>
-					<span className="block">{t('landing.headingLead')}</span>
+					<span className="block">{t('headingLead')}</span>
 					<span className="block w-fit bg-linear-to-r from-accent-light via-accent to-text-muted bg-clip-text pb-[0.12em] text-transparent forced-colors:text-[CanvasText]">
-						{t('landing.headingAccent')}
+						{t('headingAccent')}
 					</span>
 				</motion.h1>
 				<motion.p
@@ -126,7 +126,7 @@ function LandingContent({ role, onRoleChange }: LandingContentProps) {
 					custom={1}
 					className="max-w-md text-body-lg text-text-secondary"
 				>
-					{t('landing.lead')}
+					{t('lead')}
 				</motion.p>
 			</div>
 
@@ -155,7 +155,7 @@ function LandingContent({ role, onRoleChange }: LandingContentProps) {
 								custom={roleOrderOffset}
 								className="text-body-md text-text-primary"
 							>
-								{t(`landing.${panelRole}.description`)}
+								{t(`${panelRole}.description`)}
 							</motion.p>
 							<ul className="flex flex-col gap-2.5">
 								{contentByRole[panelRole].pointKeys.map((pointKey, index) => (
@@ -185,9 +185,7 @@ function LandingContent({ role, onRoleChange }: LandingContentProps) {
 					custom={ctaOrder}
 					className="self-start"
 				>
-					<CtaLink to={contentByRole[role].to}>
-						{t(`landing.${role}.cta`)}
-					</CtaLink>
+					<CtaLink to={contentByRole[role].to}>{t(`${role}.cta`)}</CtaLink>
 				</motion.div>
 			</Fragment>
 		</motion.div>

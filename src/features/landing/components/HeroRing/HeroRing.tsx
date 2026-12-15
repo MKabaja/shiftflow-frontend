@@ -2,14 +2,16 @@ import { format } from 'date-fns';
 import type { ParseKeys } from 'i18next';
 import { type CSSProperties, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { SignInRole } from '@/features/auth/components/RoleSelector/RoleSelector.tsx';
-import { arcPath } from '@/features/auth/lib/arcPath.ts';
 import {
 	buildRingDays,
 	type RingDay,
-} from '@/features/auth/lib/buildRingDays.ts';
-import { pointOnCircle } from '@/features/auth/lib/pointOnCircle.ts';
-import { trackTilt } from '@/features/auth/lib/trackTilt.ts';
+} from '@/features/landing/lib/buildRingDays.ts';
+import {
+	buildArcPath,
+	getPointOnCircle,
+} from '@/features/landing/lib/circleGeometry.ts';
+import { rotateTowardsPointer } from '@/features/landing/lib/rotateTowardsPointer.ts';
+import type { SignInRole } from '@/features/landing/model/signInRole.ts';
 import { getDateFnsLocale } from '@/shared/i18n/getDateFnsLocale.ts';
 import { cn } from '@/shared/lib/helpers/cn.ts';
 
@@ -24,8 +26,8 @@ type LiftVariable = '--lift-x' | '--lift-y';
 type LiftStyle = CSSProperties & Record<LiftVariable, string>;
 
 type RingContent = {
-	statusKey: ParseKeys<'auth'>;
-	captionKey: ParseKeys<'auth'>;
+	statusKey: ParseKeys<'landing'>;
+	captionKey: ParseKeys<'landing'>;
 	isPublished: boolean;
 	highlightedCode: string | null;
 	badgeTurnSteps: number;
@@ -61,15 +63,15 @@ const positionBadges: readonly PositionBadge[] = [
 
 const ringContentByRole: RingContentByRole = {
 	manager: {
-		statusKey: 'landing.ring.draft',
-		captionKey: 'landing.ring.rulesChecked',
+		statusKey: 'ring.draft',
+		captionKey: 'ring.rulesChecked',
 		isPublished: false,
 		highlightedCode: null,
 		badgeTurnSteps: 0,
 	},
 	employee: {
-		statusKey: 'landing.ring.published',
-		captionKey: 'landing.ring.yourSchedule',
+		statusKey: 'ring.published',
+		captionKey: 'ring.yourSchedule',
 		isPublished: true,
 		highlightedCode: 'B',
 		badgeTurnSteps: 2,
@@ -77,7 +79,7 @@ const ringContentByRole: RingContentByRole = {
 };
 
 export function HeroRing({ role }: HeroRingProps) {
-	const { t, i18n } = useTranslation('auth');
+	const { t, i18n } = useTranslation('landing');
 	const ringContent = ringContentByRole[role];
 	const badgeTurnStyle: BadgeTurnStyle = {
 		'--badge-turn': `${(ringContent.badgeTurnSteps * 360) / positionBadges.length}deg`,
@@ -87,18 +89,18 @@ export function HeroRing({ role }: HeroRingProps) {
 	const locale = getDateFnsLocale(i18n.resolvedLanguage ?? '');
 	const days = buildRingDays(today);
 	const todaySegment = days.find((ringDay) => ringDay.isToday);
-	const handTip = pointOnCircle(
+	const handTip = getPointOnCircle(
 		handTipRadius,
 		todaySegment ? middleDegrees(todaySegment) : 0,
 	);
 
 	return (
 		<div
-			ref={trackTilt}
+			ref={rotateTowardsPointer}
 			aria-hidden={true}
 			className="@container aspect-square w-full perspective-[1400px]"
 		>
-			<div className="relative size-full [transform:rotateX(var(--rx))_rotateY(var(--ry))] transition-transform duration-500 ease-out transform-3d">
+			<div className="relative size-full [transform:rotateX(var(--ring-rotate-x))_rotateY(var(--ring-rotate-y))] transition-transform duration-500 ease-out transform-3d">
 				<div className="absolute inset-[2%] rounded-full border border-border-subtle bg-bg-card-auth shadow-nm-floating" />
 
 				<svg
@@ -128,7 +130,10 @@ export function HeroRing({ role }: HeroRingProps) {
 						className="stroke-bg-inset"
 					/>
 					{days.map((ringDay) => {
-						const lift = pointOnCircle(dayLiftDistance, middleDegrees(ringDay));
+						const lift = getPointOnCircle(
+							dayLiftDistance,
+							middleDegrees(ringDay),
+						);
 						const liftStyle: LiftStyle = {
 							'--lift-x': `${lift.x}px`,
 							'--lift-y': `${lift.y}px`,
@@ -137,7 +142,7 @@ export function HeroRing({ role }: HeroRingProps) {
 						return (
 							<path
 								key={ringDay.day}
-								d={arcPath({
+								d={buildArcPath({
 									radius: daysRadius,
 									startDegrees: ringDay.startDegrees + dayGapDegrees / 2,
 									endDegrees: ringDay.endDegrees - dayGapDegrees / 2,
@@ -152,7 +157,7 @@ export function HeroRing({ role }: HeroRingProps) {
 					{days
 						.filter((ringDay) => ringDay.isLabeled)
 						.map((ringDay) => {
-							const labelPoint = pointOnCircle(
+							const labelPoint = getPointOnCircle(
 								dayLabelRadius,
 								middleDegrees(ringDay),
 							);
@@ -218,7 +223,7 @@ export function HeroRing({ role }: HeroRingProps) {
 					className="pointer-events-none absolute inset-0 translate-z-[58px] rotate-(--badge-turn) transition-[rotate] duration-700 ease-in-out motion-reduce:transition-none"
 				>
 					{positionBadges.map((badge, index) => {
-						const badgePoint = pointOnCircle(
+						const badgePoint = getPointOnCircle(
 							badgeRadius,
 							((index + 0.5) * 360) / positionBadges.length,
 						);

@@ -6,6 +6,7 @@ import enAvailability from './locales/en/availability.json';
 import enCommon from './locales/en/common.json';
 import enEmployees from './locales/en/employees.json';
 import enErrors from './locales/en/errors.json';
+import enLanding from './locales/en/landing.json';
 import enNews from './locales/en/news.json';
 import enPositions from './locales/en/positions.json';
 import enSchedule from './locales/en/schedule.json';
@@ -15,6 +16,7 @@ import plAvailability from './locales/pl/availability.json';
 import plCommon from './locales/pl/common.json';
 import plEmployees from './locales/pl/employees.json';
 import plErrors from './locales/pl/errors.json';
+import plLanding from './locales/pl/landing.json';
 import plNews from './locales/pl/news.json';
 import plPositions from './locales/pl/positions.json';
 import plSchedule from './locales/pl/schedule.json';
@@ -25,6 +27,7 @@ const resources = {
 		common: plCommon,
 		errors: plErrors,
 		auth: plAuth,
+		landing: plLanding,
 		news: plNews,
 		availability: plAvailability,
 		schedule: plSchedule,
@@ -36,6 +39,7 @@ const resources = {
 		common: enCommon,
 		errors: enErrors,
 		auth: enAuth,
+		landing: enLanding,
 		news: enNews,
 		availability: enAvailability,
 		schedule: enSchedule,
@@ -85,6 +89,7 @@ void i18n.use(initReactI18next).init({
 		'common',
 		'errors',
 		'auth',
+		'landing',
 		'news',
 		'availability',
 		'schedule',

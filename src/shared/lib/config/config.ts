@@ -24,7 +24,7 @@ export const config = {
 		maxOffsetPixels: 2,
 		spring: { stiffness: 200, damping: 15 },
 	},
-	heroRingTilt: {
+	heroRingRotation: {
 		maxDegrees: 12,
 		reachPixels: 30,
 	},

@@ -1,0 +1,34 @@
+{
+	"headingLead": "Every shift,",
+	"headingAccent": "in its place.",
+	"lead": "SHIFTFlow connects the people who plan the work with the people who do it. Choose your role to sign in.",
+	"roleLegend": "I'm signing in as",
+	"manager": {
+		"title": "Manager",
+		"hint": "Plan & publish",
+		"description": "Build schedules, manage your team and stay in full control of the work.",
+		"points": {
+			"plan": "Your team's whole week in one view",
+			"availability": "Check availability before assigning a shift",
+			"publish": "Publish changes so everyone stays up to date"
+		},
+		"cta": "Continue as manager"
+	},
+	"employee": {
+		"title": "Employee",
+		"hint": "Check & respond",
+		"description": "Check the schedule, submit your availability and stay on top of changes.",
+		"points": {
+			"shifts": "Your shifts for the week at a glance",
+			"availability": "Submit availability for upcoming weeks",
+			"changes": "Know right away when something changes"
+		},
+		"cta": "Continue as employee"
+	},
+	"ring": {
+		"draft": "Draft",
+		"rulesChecked": "Rules checked",
+		"published": "Published",
+		"yourSchedule": "Your schedule"
+	}
+}
