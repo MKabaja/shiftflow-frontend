@@ -12,9 +12,6 @@ type RingDay = {
 
 const labelEveryDays = 7;
 
-/**
- * Splits the full circle into one equal segment per day of the month containing `today`, day 1 starting at 0°.
- */
 function buildRingDays(today: Date): RingDay[] {
 	const dayCount = getDaysInMonth(today);
 	const todayNumber = getDate(today);

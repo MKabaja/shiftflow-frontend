@@ -10,8 +10,7 @@ type Point = {
 };
 
 /**
- * Builds the SVG path `d` of a clockwise arc, up to 180° long, on a circle centred at the origin, with 0° at
- * 12 o'clock.
+ * Builds the SVG path `d` of a clockwise arc, at most 180° long; angles as in `getPointOnCircle`.
  */
 function buildArcPath({ radius, startDegrees, endDegrees }: Arc): string {
 	const start = getPointOnCircle(radius, startDegrees);

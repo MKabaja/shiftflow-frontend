@@ -1,6 +1,5 @@
 /**
- * Ref callback that moves the dot spotlight to the mouse by overriding `--spot-x` / `--spot-y` (in px) on an element
- * with the `spotlight-area` class; once the mouse leaves, the spotlight returns to its resting place.
+ * Ref callback for a `spotlight-area` element: overrides `--spot-x` / `--spot-y` (in px) with the mouse position.
  */
 export function moveSpotlightToPointer(node: HTMLElement | null) {
 	if (!node) return;

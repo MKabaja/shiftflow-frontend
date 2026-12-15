@@ -9,9 +9,7 @@ const { maxDegrees, reachPixels } = config.heroRingRotation;
 const flatRotation: Rotation = { xDegrees: 0, yDegrees: 0 };
 
 /**
- * Ref callback that turns the element towards a mouse hovering over it or close to its edges through the
- * `--ring-rotate-x` / `--ring-rotate-y` CSS variables (in deg); farther away, outside the window or with reduced
- * motion it stays flat.
+ * Ref callback that sets `--ring-rotate-x` / `--ring-rotate-y` (in deg) to turn the element towards a nearby mouse.
  */
 export function rotateTowardsPointer(node: HTMLElement | null) {
 	if (!node) return;
