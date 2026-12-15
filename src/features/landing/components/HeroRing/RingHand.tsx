@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { getPointOnCircle } from '@/features/landing/lib/circleGeometry.ts';
-import { daysRadius } from './HeroRing.geometry.ts';
+import { ringRadius } from './HeroRing.geometry.ts';
 import { RingLayer } from './RingLayer.tsx';
 
 type RingHandProps = {
@@ -9,7 +9,7 @@ type RingHandProps = {
 
 export function RingHand({ degrees }: RingHandProps) {
 	const gradientId = useId();
-	const tip = getPointOnCircle(daysRadius, degrees);
+	const tip = getPointOnCircle(ringRadius.days, degrees);
 
 	return (
 		<RingLayer className="pointer-events-none translate-z-[40px]">

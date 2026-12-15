@@ -1,5 +1,5 @@
 import type { RingDay } from '@/features/landing/lib/buildRingDays.ts';
-import { daysRadius } from './HeroRing.geometry.ts';
+import { ringRadius } from './HeroRing.geometry.ts';
 import { RingDayArc } from './RingDayArc.tsx';
 import { RingDayLabel } from './RingDayLabel.tsx';
 import { RingLayer } from './RingLayer.tsx';
@@ -14,7 +14,7 @@ export function RingDays({ days }: RingDaysProps) {
 	return (
 		<RingLayer className="translate-z-[26px]">
 			<circle
-				r={daysRadius}
+				r={ringRadius.days}
 				fill="none"
 				strokeWidth={30}
 				className="stroke-bg-inset"

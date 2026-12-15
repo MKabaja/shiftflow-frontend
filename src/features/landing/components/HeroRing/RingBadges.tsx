@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { getPointOnCircle } from '@/features/landing/lib/circleGeometry.ts';
 import type { SignInRole } from '@/features/landing/model/signInRole.ts';
 import { cn } from '@/shared/lib/helpers/cn.ts';
-import { viewBoxSize } from './HeroRing.geometry.ts';
+import { ringRadius, viewBoxSize } from './HeroRing.geometry.ts';
 
 type RingBadgesProps = {
 	role: SignInRole;
@@ -22,8 +22,6 @@ type ArrangementByRole = Record<SignInRole, BadgeArrangement>;
 
 type TurnStyle = CSSProperties & Record<'--badge-turn', string>;
 type BadgeStyle = CSSProperties & Record<'--position-color', string>;
-
-const badgesRadius = 102;
 
 const positionBadges: readonly PositionBadge[] = [
 	{ code: 'B', color: '#FFF200' },
@@ -55,7 +53,7 @@ export function RingBadges({ role }: RingBadgesProps) {
 		>
 			{positionBadges.map(({ code, color }, index) => {
 				const center = getPointOnCircle(
-					badgesRadius,
+					ringRadius.badges,
 					(index + 0.5) * degreesPerBadge,
 				);
 				const badgeStyle: BadgeStyle = {

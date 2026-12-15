@@ -5,7 +5,7 @@ import {
 	getPointOnCircle,
 } from '@/features/landing/lib/circleGeometry.ts';
 import { cn } from '@/shared/lib/helpers/cn.ts';
-import { daysRadius } from './HeroRing.geometry.ts';
+import { ringRadius } from './HeroRing.geometry.ts';
 
 type RingDayArcProps = {
 	ringDay: RingDay;
@@ -27,7 +27,7 @@ export function RingDayArc({ ringDay }: RingDayArcProps) {
 	return (
 		<path
 			d={buildArcPath({
-				radius: daysRadius,
+				radius: ringRadius.days,
 				startDegrees: ringDay.startDegrees + gapDegrees / 2,
 				endDegrees: ringDay.endDegrees - gapDegrees / 2,
 			})}
