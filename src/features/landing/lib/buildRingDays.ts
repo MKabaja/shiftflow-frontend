@@ -6,6 +6,7 @@ type RingDay = {
 	isToday: boolean;
 	isLabeled: boolean;
 	startDegrees: number;
+	middleDegrees: number;
 	endDegrees: number;
 };
 
@@ -28,6 +29,7 @@ function buildRingDays(today: Date): RingDay[] {
 			isToday: day === todayNumber,
 			isLabeled: index % labelEveryDays === 0,
 			startDegrees: index * degreesPerDay,
+			middleDegrees: (index + 0.5) * degreesPerDay,
 			endDegrees: day * degreesPerDay,
 		};
 	});
