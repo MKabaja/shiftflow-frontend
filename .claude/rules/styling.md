@@ -16,6 +16,7 @@ sprawdzaj też zgodność z nim i z `docs/Details/PLAN_part2_components_views.md
   `globals.css`, `helpers.css`, `animations.css`.
 - `css/theme.css` — **wszystkie tokeny** w `@theme { … }`: kolory, cienie `--shadow-nm-*`, skala z-index
   (`--z-sidebar`, `--z-bottom-nav`, `--z-modal`), responsywna typografia. Listę sprawdzaj w pliku, nie zgaduj.
+  Nowy token `--z-*` wymaga własnego `@utility` w `helpers.css` — bez niego klasa `z-*` nie powstanie, bez błędu.
 - `css/globals.css` — `@layer base`: reset, ciemny `color-scheme`, fonty, linki, inputy, `focus-visible`, zaznaczenie.
 - Język wizualny: **ciemny neumorfizm**, akcent „Mining Gold” `--color-accent: #C9A347`, tło `#111113`.
 - Cienie tylko przez utility `shadow-nm-*`, nigdy surowy `box-shadow`.

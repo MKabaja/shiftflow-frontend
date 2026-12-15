@@ -1,8 +1,8 @@
 /**
- * Ref callback that exposes the mouse position relative to the element as the
- * `--mx` / `--my` CSS variables (in px); touch and pen input are ignored.
+ * Ref callback that moves the dot spotlight to the mouse by overriding `--spot-x` / `--spot-y` (in px) on an element
+ * with the `spotlight-area` class; once the mouse leaves, the spotlight returns to its resting place.
  */
-export function trackPointer(node: HTMLElement | null) {
+export function moveSpotlightToPointer(node: HTMLElement | null) {
 	if (!node) return;
 
 	const element = node;
@@ -14,15 +14,15 @@ export function trackPointer(node: HTMLElement | null) {
 		cancelAnimationFrame(frameId);
 		frameId = requestAnimationFrame(() => {
 			const bounds = element.getBoundingClientRect();
-			element.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
-			element.style.setProperty('--my', `${event.clientY - bounds.top}px`);
+			element.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`);
+			element.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`);
 		});
 	}
 
 	function handlePointerLeave() {
 		cancelAnimationFrame(frameId);
-		element.style.removeProperty('--mx');
-		element.style.removeProperty('--my');
+		element.style.removeProperty('--spot-x');
+		element.style.removeProperty('--spot-y');
 	}
 
 	element.addEventListener('pointermove', handlePointerMove);

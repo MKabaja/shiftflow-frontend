@@ -1,7 +1,3 @@
-/* Utilities dla skali z-index z theme.css.
-   Muszą tu być, bo Tailwind v4 generuje klasy tylko dla znanych namespace'ów
-   motywu (--color-*, --shadow-*, --text-*, …), a z-index do nich nie należy —
-   sam `--z-modal` w @theme nie dałby klasy `z-modal`, po cichu i bez błędu. */
 @utility z-sidebar {
 	z-index: var(--z-sidebar);
 }
@@ -14,19 +10,6 @@
 	z-index: var(--z-modal);
 }
 
-/* Pas światła przejeżdżający przez element: na hover z lewej na prawą, a przy
-   mouseleave tą samą drogą z powrotem. Stąd `transition`, a nie `animation` —
-   przerwane przejście odwraca się z aktualnej pozycji, więc szybkie wyjście
-   kursorem nie zostawia pasa w połowie elementu.
-
-   W spoczynku pas stoi całkowicie poza lewą krawędzią i jest obcięty przez
-   `overflow: hidden`; `opacity` to tylko zabezpieczenie na skrajne proporcje,
-   przy których skew mógłby wypchnąć róg z powrotem w kadr.
-
-   `isolation: isolate` robi z elementu kontekst stackingu, dzięki czemu
-   `z-index: -1` na pseudo-elemencie ląduje NAD tłem elementu, ale POD jego
-   treścią — sweep nie przesłania tekstu. Alfę pasa nadpisuje wariant
-   przez `--sweep-alpha`. */
 @utility sweep-on-hover {
 	position: relative;
 	isolation: isolate;
@@ -100,9 +83,21 @@
 	initial-value: 50%;
 }
 
+@utility spotlight-area {
+	--dot-cell: 22px;
+	--spot-radius: 300px;
+	--spot-x: 80%;
+	--spot-y: 20%;
+
+	@variant lg {
+		--spot-x: 15%;
+		--spot-y: 25%;
+	}
+}
+
 @utility spotlight-mask {
-	--spot-cx: var(--mx, var(--spot-x));
-	--spot-cy: var(--my, var(--spot-y));
+	--spot-cx: var(--spot-x);
+	--spot-cy: var(--spot-y);
 	mask-image: radial-gradient(
 		var(--spot-radius) circle at var(--spot-cx) var(--spot-cy),
 		black 0%,

@@ -1,9 +1,9 @@
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { AuthBackground } from '@/features/auth/components/AuthBackground/AuthBackground.tsx';
+import { moveSpotlightToPointer } from '@/app/layouts/PublicBackground/moveSpotlightToPointer.ts';
+import { PublicBackground } from '@/app/layouts/PublicBackground/PublicBackground.tsx';
 import { getCurrentUser } from '@/features/auth/lib/getCurrentUser.ts';
 import { landingPathFor } from '@/features/auth/lib/landingPathFor.ts';
-import { trackPointer } from '@/features/auth/lib/trackPointer.ts';
 import { LocaleSwitcher } from '@/shared/components/LocaleSwitcher/LocaleSwitcher.tsx';
 import { Logo } from '@/shared/components/Logo/Logo.tsx';
 
@@ -21,10 +21,10 @@ function PublicLayout() {
 
 	return (
 		<div
-			ref={trackPointer}
-			className="relative isolate flex min-h-screen flex-col bg-bg-deep"
+			ref={moveSpotlightToPointer}
+			className="relative isolate flex min-h-screen flex-col bg-bg-deep spotlight-area"
 		>
-			<AuthBackground />
+			<PublicBackground />
 
 			<header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-8 pb-6">
 				<Logo size="lg" />
